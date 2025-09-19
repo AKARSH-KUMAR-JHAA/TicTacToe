@@ -24,7 +24,7 @@ class _TossScreenState extends State<TossScreen> {
             Text(choose,style: TextStyle(fontSize: 50,color: Colors.white),),
             SizedBox(height: 50,),
             Center(
-              child: Container(
+              child: SizedBox(
                 height: 50,
                 width: 150,
                 child: ElevatedButton(
@@ -62,7 +62,7 @@ class _TossScreenState extends State<TossScreen> {
             ),
             SizedBox(height: 50,),
             Center(
-              child: Container(
+              child: SizedBox(
                 height: 65,
                 width: 300,
                 child: ElevatedButton(

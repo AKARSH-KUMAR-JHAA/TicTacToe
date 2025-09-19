@@ -14,21 +14,21 @@ class _GameScreenState extends State<GameScreen> {
   List<String> board = List.filled(9, "");
  late String currentPlayer = widget.text;
   String message = "";
-  int Xwin=0;
-  int Owin=0;
+  int xwin=0;
+  int owin=0;
 
   Future<void> _loadPlayer() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       currentPlayer = prefs.getString("currentPlayer") ?? widget.text;
-      Xwin = prefs.getInt("Xwin") ?? 0;
-      Owin = prefs.getInt("Owin") ?? 0;
+      xwin = prefs.getInt("Xwin") ?? 0;
+      owin = prefs.getInt("Owin") ?? 0;
     });
   }
   Future<void> _saveScores() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt("Xwin", Xwin);
-    await prefs.setInt("Owin", Owin);
+    await prefs.setInt("Xwin", xwin);
+    await prefs.setInt("Owin", owin);
   }
 
 
@@ -39,10 +39,10 @@ class _GameScreenState extends State<GameScreen> {
         if (checkWinner(currentPlayer)) {
           message = ("$currentPlayer Wins!");
           if(currentPlayer== "X"){
-            Xwin++;
+            xwin++;
           }
           else{
-            Owin++;
+            owin++;
           }
         } else if (!board.contains("")) {
           message = ("It's a Draw!");
@@ -91,29 +91,29 @@ class _GameScreenState extends State<GameScreen> {
                 Column(
                   children: [
                     Text("Win", style: TextStyle(fontSize: 20)),
-                    Text("$Xwin", style: TextStyle(fontSize: 20)),
-                    Text("$Owin", style: TextStyle(fontSize: 20)),
+                    Text("$xwin", style: TextStyle(fontSize: 20)),
+                    Text("$owin", style: TextStyle(fontSize: 20)),
                   ],
                 ),
                 Column(
                   children: [
                     Text("Lose", style: TextStyle(fontSize: 20)),
-                    Text("$Owin", style: TextStyle(fontSize: 20)),
-                    Text("$Xwin", style: TextStyle(fontSize: 20)),
+                    Text("$owin", style: TextStyle(fontSize: 20)),
+                    Text("$xwin", style: TextStyle(fontSize: 20)),
                   ],
                 ),
               ],
             ),
             SizedBox(height: 20,),
             Center(
-              child: Container(
+              child: SizedBox(
                 height: 50,
                 width: 150,
                 child: ElevatedButton(
                   onPressed: () {
                     setState(() {
-                      Xwin=0;
-                      Owin=0;
+                      xwin=0;
+                      owin=0;
                       _saveScores();
                     });
                     Navigator.pop(context);
@@ -143,6 +143,7 @@ class _GameScreenState extends State<GameScreen> {
     super.initState();
     _loadPlayer();
   }
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.blue, // Transparent background
@@ -211,7 +212,7 @@ class _GameScreenState extends State<GameScreen> {
           SizedBox(height: 20),
           Text(message, style: TextStyle(fontSize: 40, color: Colors.white)),
           SizedBox(height: 20),
-          Container(
+          SizedBox(
             height: 65,
             width: 350,
             child: ElevatedButton(
@@ -236,7 +237,7 @@ class _GameScreenState extends State<GameScreen> {
             ),
           ),
           SizedBox(height: 20),
-          Container(
+          SizedBox(
             height: 65,
             width: 350,
             child: ElevatedButton(
